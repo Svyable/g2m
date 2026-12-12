@@ -7,14 +7,14 @@ import FractionLab from "@/components/FractionLab";
 import RatioLab from "@/components/RatioLab";
 import LinearLab from "@/components/LinearLab";
 import SimilarTriangleLab from "@/components/SimilarTriangleLab";
+import UnitCircleLab from "@/components/UnitCircleLab";
 import HarmonicSquareLab from "@/components/HarmonicSquareLab";
 import { CopyButton } from "@/components/CopyButton";
 import { leanEquations } from "@/data/leanEquations";
-import { rotation, squareSum, quantifiers, primesThrough, unicodeToLatex, notation } from "@/lib/notationLab";
+import { squareSum, quantifiers, primesThrough, unicodeToLatex, notation } from "@/lib/notationLab";
 
 const panels = ["Equation anatomy", "Complex plane", "Fourier lab", "Counterexamples", "Prime microscope", "Proof atlas", "Notation compiler", "Chaos lab", "Equivalent fractions", "Ratios and scaling", "Linear functions", "Similar triangles", "Square clocks & harmonics"] as const;
 type Panel = typeof panels[number];
-const fmt = (n: number) => (Math.abs(n)<1e-10 ? 0 : n).toFixed(4);
 const anchor = "text-primary underline underline-offset-4";
 const control = "rounded-lg border border-border bg-secondary/40 px-3 py-2 focus-visible:outline focus-visible:outline-primary";
 const card = "rounded-2xl border border-border bg-card p-5 md:p-8 shadow-lg";
@@ -24,13 +24,7 @@ function Slider({label,min,max,value,onChange}:{label:string,min:number,max:numb
   return <label className="block space-y-3"><span className="flex justify-between text-sm font-medium">{label}<output className="font-mono text-primary">{value}</output></span><input className="w-full accent-current text-primary" type="range" min={min} max={max} value={value} onChange={e=>onChange(Number(e.target.value))}/></label>;
 }
 export function ComplexPlane() {
-  const [angle,setAngle]=useState(180);
-  const {re,im}=rotation(angle);
-  return <section className={card}><h2 className="text-2xl font-bold">eⁱᶿ · rotation is multiplication</h2><p className="mt-2 text-muted-foreground">Euler's formula: eⁱᶿ = cos θ + i sin θ. At θ = π the point is −1, so eⁱᵖⁱ + 1 = 0.</p>
-  <div className="my-6 grid items-center gap-6 md:grid-cols-2">
-    <svg viewBox="0 0 300 300" role="img" aria-label={"Unit circle, point "+fmt(re)+", "+fmt(im)} className="mx-auto w-full max-w-[300px]">
-    <circle cx="150" cy="150" r="110" fill="none" stroke={axis} strokeDasharray="4 6"/><path d="M20 150H280 M150 20V280" stroke={axis}/><path d={"M150 150 L"+(150+110*re)+" "+(150-110*im)} stroke={ink} strokeWidth="3"/><path d={"M"+(150+110*re)+" 150 V"+(150-110*im)} stroke={ink} strokeDasharray="4 4"/><circle cx={150+110*re} cy={150-110*im} r="6" fill={ink}/><text x="264" y="142" fill={axis} fontSize="12">Re</text><text x="156" y="24" fill={axis} fontSize="12">Im</text></svg>
-    <div className="space-y-5"><Slider label="Angle θ (degrees)" min={0} max={360} value={angle} onChange={setAngle}/><div className="text-xl font-mono text-primary">{fmt(re)} {im < -1e-10 ? "−" : "+"} {fmt(Math.abs(im))}i</div><div className="flex flex-wrap gap-2">{[0,90,180,270,360].map(n=><button key={n} className={control} onClick={()=>setAngle(n)}>{n}°</button>)}</div><p className="text-xs text-muted-foreground">Numerical visualization, not a proof. See the exact theorem in Proof atlas.</p></div></div><Link className={anchor} to="/letter/pi">Explore π →</Link></section>;
+  return <div className="space-y-3"><UnitCircleLab/><div className="flex flex-wrap gap-4 text-sm"><Link className={anchor} to="/letter/pi">Explore π →</Link><p className="text-muted-foreground">For Euler's identity evidence, visit the Proof atlas panel.</p></div></div>;
 }
 export function FourierLab() {
   const [terms,setTerms]=useState(9);
