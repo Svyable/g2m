@@ -12,6 +12,37 @@ describe("proportional scaling", () => {
       expect(3*added.a-2*added.b).toBe(k-1);
     }
   });
+  it("groups every scaling state into complete batches and addition into the original and extras", () => {
+    render(<RatioLab />);
+    const slider = screen.getByRole("slider");
+    const mode = screen.getByRole("combobox");
+    for (const operation of ["scale", "add"] as const) {
+      fireEvent.change(mode, {target:{value:operation}});
+      for (let k=1; k<=5; k++) {
+        fireEvent.change(slider, {target:{value:String(k)}});
+        const expected = (base: number, y: number) => {
+          let start = 0;
+          const sizes = operation === "scale" ? Array<number>(k).fill(base) : k === 1 ? [base] : [base,k-1];
+          return sizes.map(size => {
+            const left = 12+19*start;
+            start += size;
+            return `M${left} ${y+26} V${y+31} H${12+19*start-2} V${y+26}`;
+          });
+        };
+        // The first path in each ingredient belongs to the original recipe.
+        expect(screen.getAllByTestId("Juice-group").slice(1).map(p=>p.getAttribute("d"))).toEqual(expected(2,164));
+        expect(screen.getAllByTestId("Water-group").slice(1).map(p=>p.getAttribute("d"))).toEqual(expected(3,212));
+        expect(screen.getByTestId("batch-description")).toHaveTextContent(operation === "scale"
+          ? `${k} complete ${k === 1 ? "batch" : "batches"}`
+          : k === 1 ? "nothing added" : `${k-1} extra cups of each ingredient`);
+      }
+    }
+    fireEvent.click(screen.getByRole("button", {name:"Reset"}));
+    expect(slider).toHaveValue("2");
+    expect(mode).toHaveValue("scale");
+    expect(screen.getByTestId("batch-description")).toHaveTextContent("2 complete batches");
+    expect(screen.getByText("Reveal explanation")).toBeInTheDocument();
+  });
   it("updates the visible ratio, textual diagram description and explanation when controls change", () => {
     render(<RatioLab />);
     expect(screen.getByText("Same ratio as 2:3.")).toBeInTheDocument();
