@@ -10,6 +10,16 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+        with:
+          # Pull requests otherwise default to a synthetic refs/pull/N/merge commit.
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - name: Assert exact checked-out commit
+        run: |
+          expected="${{ github.event.pull_request.head.sha || github.sha }}"
+          actual="$(git rev-parse HEAD)"
+          test "$actual" = "$expected" || { echo "Non-exact checkout: $actual != $expected"; exit 1; }
+          echo "Exact source head: $actual"
       - name: Check exact catalogue and audit axioms
         run: bash scripts/replay-proof.sh proof-replay-v1.json
       - uses: actions/upload-artifact@v4
