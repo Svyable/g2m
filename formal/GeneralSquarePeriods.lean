@@ -30,7 +30,6 @@ theorem one_add_mod_cancel (m t : Nat) :
       simp at h
   · intro h
     rw [hadd, h, hone]
-    simp [hone]
 
 /-- The whole infinite family of square congruences is equivalent
 to two endpoint tests, at n = 0 and n = 1. No primality or
