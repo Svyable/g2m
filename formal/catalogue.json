@@ -61,5 +61,23 @@
     "sourcePath": "formal/SquareClock.lean",
     "statement": "∀ n : Nat, ((n + 6) * (n + 6)) % 12 = (n * n) % 12",
     "scope": "All natural n. Proves the exact six-step period of square residues on a twelve-position clock."
+  },
+  {
+    "id": "one-add-mod-cancel-v1",
+    "objectId": "square-clock",
+    "title": "Adding one preserves a residue exactly for zero additions",
+    "theorem": "GeekToMe.one_add_mod_cancel",
+    "sourcePath": "formal/GeneralSquarePeriods.lean",
+    "statement": "∀ m t : Nat, (1 + t) % m = 1 % m ↔ t % m = 0",
+    "scope": "All natural moduli, including m = 0; exact modular cancellation."
+  },
+  {
+    "id": "square-shift-period-criterion-v1",
+    "objectId": "square-clock",
+    "title": "Every quadratic period at any modulus is determined by two endpoint tests",
+    "theorem": "GeekToMe.square_shift_period_criterion",
+    "sourcePath": "formal/GeneralSquarePeriods.lean",
+    "statement": "∀ m k : Nat, (∀ n : Nat, ((n + k) * (n + k)) % m = (n * n) % m) ↔ (k * k) % m = 0 ∧ (2 * k) % m = 0",
+    "scope": "Unconditional exact criterion, every n, all natural moduli including zero."
   }
 ]
