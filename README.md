@@ -1,66 +1,121 @@
 # Geek to Me · α → ∞
 
-A free, open-source reference and interactive atlas of mathematical notation. Originally developed as [chedawg/greektome](https://github.com/chedawg/greektome); source imported from commit [56d8178](https://github.com/chedawg/greektome/commit/56d8178e23813d9e8bbaeea94fa10c0c911944bb). The original dark/cyan visual language, split-flap equation ticker, matrix rain, nine locales, reference data, quizzes, keyboard, timelines and Lean panels are preserved.
+**An open, interactive atlas of mathematics — from the meaning of a symbol to the structure, history, experiments and formal evidence behind a theorem.**
 
-## Run locally
+[Open Geek to Me](https://svyable.github.io/geek-to-me/) · [Explore the Universe](https://svyable.github.io/geek-to-me/#/universe) · [Browse the Formal Library](https://svyable.github.io/geek-to-me/#/formal-library) · [Start an investigation](https://svyable.github.io/geek-to-me/#/investigations)
+
+Free to use, no account required. A static React/TypeScript/Vite application with KaTeX, mobile-friendly interactive tools and shareable hash routes.
+
+## One project, three public deployments
+
+| Role | Repository | GitHub Pages | Deployment history |
+| --- | --- | --- | --- |
+| Canonical source | [Svyable/geek-to-me](https://github.com/Svyable/geek-to-me) | [geek-to-me](https://svyable.github.io/geek-to-me/) | [Actions](https://github.com/Svyable/geek-to-me/actions) |
+| Read-only mirror | [Svyable/geek2me](https://github.com/Svyable/geek2me) | [geek2me](https://svyable.github.io/geek2me/) | [Actions](https://github.com/Svyable/geek2me/actions) |
+| Read-only mirror | [Svyable/g2m](https://github.com/Svyable/g2m) | [g2m](https://svyable.github.io/g2m/) | [Actions](https://github.com/Svyable/g2m/actions) |
+
+All three serve the same application from the same source history; a mirror may briefly lag behind the canonical deployment. All links below use the canonical address, but the same hash routes work on either mirror.
+
+**Contribute only to [Svyable/geek-to-me](https://github.com/Svyable/geek-to-me).** The two mirrors pull from canonical `main` and are not separate editions. This README is deliberately identical across all three repositories.
+
+## Explore mathematics
+
+| Destination | What you can do |
+| --- | --- |
+| [Greek alphabet](https://svyable.github.io/geek-to-me/#/alphabet), [symbols](https://svyable.github.io/geek-to-me/#/symbols) and [Latin notation](https://svyable.github.io/geek-to-me/#/latin) | Look up glyphs, meanings, usage and contextual mathematical notation. |
+| [Mathematical Atlas](https://svyable.github.io/geek-to-me/#/atlas) | Explore equations and mathematical objects through five lenses: anatomy, history, people, experiments and formal proof. Follow curated expeditions and inspect coverage gaps. |
+| [Mathematical Universe](https://svyable.github.io/geek-to-me/#/universe) | Navigate the knowledge graph of fields, objects, notation, contextual meanings, people, history, reading, experiments, formal evidence and frontier problems. Explore neighborhoods, zoom maps and discipline directories. |
+| [Notation Lab](https://svyable.github.io/geek-to-me/#/lab) | Dissect equations with interactive KaTeX component callouts; experiment with complex rotation, Fourier/Gibbs, finite countermodels, prime counting and bounded notation translation. |
+| [Library of Mathematics](https://svyable.github.io/geek-to-me/#/library) | Search curated books, archival sources and formal mathematics projects; browse object-specific reading lists. |
+| [Formal Library](https://svyable.github.io/geek-to-me/#/formal-library) | Inspect registered Lean statements, exact scope, source references, axiom audits and published replay evidence. |
+| [Investigation Studio](https://svyable.github.io/geek-to-me/#/investigations) | Keep local research notebooks with specifications, conjectures, obligations, graph references and reproducible bounded experiments. Import/export notebook data. |
+| [Research Frontier](https://svyable.github.io/geek-to-me/#/frontier) | Study the seven Millennium Prize Problem dossiers, dated evidence status, official sources and surrounding mathematics. |
+| [Mathematical Time Machine](https://svyable.github.io/geek-to-me/#/math-history) and [notation timeline](https://svyable.github.io/geek-to-me/#/timeline) | Navigate curated historical milestones, equation anatomy and the MacTutor chronology index. |
+| [Quiz](https://svyable.github.io/geek-to-me/#/quiz) and [keyboard](https://svyable.github.io/geek-to-me/#/keyboard) | Practice recognizing notation and copy mathematical characters. |
+
+The homepage retains the equation ticker, mathematical iceberg, original visual language and multilingual reference interface. Equation anatomy uses a structured LaTeX registry with live HTML/MathML and measured connectors, rather than static equation screenshots.
+
+### Sister project: mAIth
+
+[Study and practice with mAIth](https://maith.lovable.app/) · [Source](https://github.com/Svyable/maith)
+
+The Atlas and reading library include curated concept-to-topic links into mAIth. These are educational connections, not proof dependencies or user mastery claims. mAIth is a separate project, not a deployment mirror of Geek to Me.
+
+## Open mathematical data
+
+The build publishes versioned JSON generated from the same registries as the application:
+
+| Resource | Contents |
+| --- | --- |
+| [manifest.json](https://svyable.github.io/geek-to-me/data/manifest.json) | Resource index, schema versions and current counts. |
+| [graph-v3.json](https://svyable.github.io/geek-to-me/data/graph-v3.json) | Typed object relationships and provenance. |
+| [universe-v1.json](https://svyable.github.io/geek-to-me/data/universe-v1.json) | Universe nodes and edges. |
+| [library-v1.json](https://svyable.github.io/geek-to-me/data/library-v1.json) | Reading catalogue and shelves. |
+| [coverage-v1.json](https://svyable.github.io/geek-to-me/data/coverage-v1.json) | Atlas coverage and explicit gaps. |
+| [proof-catalogue-v1.json](https://svyable.github.io/geek-to-me/data/proof-catalogue-v1.json) | CI-generated Lean replay records for the registered catalogue. |
+| [proof-replay-v1.json](https://svyable.github.io/geek-to-me/data/proof-replay-v1.json) | Backward-compatible Cantor diagonal replay record. |
+
+Use the manifest for current counts instead of relying on fixed numbers in this README. The graph distinguishes editorial navigation, historical associations and mathematical assertions; a graph edge alone is not a proof. External works retain their original reuse conditions.
+
+## Formal verification and research integrity
+
+Lean is the arbiter for statements that are presented as formally verified. The checked-in [formal catalogue](formal/catalogue.json) includes Cantor diagonalization, Euclidean algorithm results and square-residue/periodicity theorems.
+
+The [replay script](scripts/replay-proof.sh) downloads Lean 4.19.0, elaborates each source and independently checks the exact registered statement against its theorem, records the source commit and SHA-256, and audits the printed axioms. Only `propext`, `Classical.choice` and `Quot.sound` are permitted; admitted proofs fail the replay. The complete catalogue is published only after the checks pass.
+
+- A registered statement is not itself a certificate; inspect the matching published replay record.
+- Pinned upstream references and starter Lean snippets are not local Lean proofs.
+- Numerical experiments illustrate; a valid counterexample can refute a universal statement; a proof establishes the theorem.
+- Conjectures, conditional results, missing coverage and unresolved obligations remain explicitly labelled.
+- Neither the browser nor its JavaScript implementations are certified merely because a related Lean theorem is checked.
+
+## Development
+
+Use Node.js 22 (the CI version) and npm:
 
 ```sh
+git clone https://github.com/Svyable/geek-to-me.git
+cd geek-to-me
 npm ci
 npm run dev
 npm test
 npm run build
 ```
 
-Vite generates a complete static site in `docs/`, including `index.html`, local JS/CSS assets and `.nojekyll`. It requires no application server, database, API keys or paid hosting. External Google Fonts fall back to system fonts. The source remains in `src/`; never hand-edit generated assets. Hash routing allows refreshable deep links on Pages without redirects.
+Vite builds to `docs/` with relative assets, `index.html` and `.nojekyll`. Source lives in `src/`; do not hand-edit generated assets. Hash routing preserves deep links on every Pages URL. The static application needs no application server, database or API keys. Local notebook storage is specific to the browser and origin: export notebooks before switching mirrors.
 
-## Publish on GitHub Pages
+For the same proof and link checks as the publishing workflow (Linux with Python, curl and zstd-capable tar):
 
-In [Settings → Pages](https://github.com/Svyable/geek-to-me/settings/pages), select **Deploy from a branch**, **main**, **/docs**, Save. Commit the generated `docs/` alongside source changes. The expected site URL is https://svyable.github.io/geek-to-me/. GitHub Pages branch builds are not automatically triggered by commits made with the default Actions token; after initial build, enable Pages, and for subsequent updates push the regenerated docs with your own authenticated Git account (or adopt the official Pages deployment workflow separately).
+```sh
+bash scripts/replay-proof.sh docs/data/proof-replay-v1.json
+node scripts/inject-canonical.mjs
+node scripts/check-links.mjs
+node scripts/check-links.mjs --live
+```
 
-## Notation Lab
+The last command additionally requests every configured public Pages URL.
 
-Visit `#/lab`: equation anatomy (assembled/exploded KaTeX, anchored component callouts and contextual definitions), complex rotation, Fourier/Gibbs, exact finite countermodels, prime counting, evidence-linked Lean snippets and a bounded Unicode-to-LaTeX workbench. The English lab is additive; the existing locale system is unchanged.
+## Deployment and mirror architecture
 
-## Equation Workshop
+- [`.github/pages-sites.json`](.github/pages-sites.json) is the source of truth for the canonical repository, branch and deployment URLs.
+- [`pages-deploy.yml`](.github/workflows/pages-deploy.yml) installs dependencies, runs tests and the static build, replays the Lean catalogue, checks generated artifacts and links, and publishes the Pages artifact. It runs on pushes to `main` and manual dispatch.
+- [`pages-sync.yml`](.github/workflows/pages-sync.yml) lets replicas fetch canonical `main`, reset to its commit and update their own branch. It rebuilds and deploys changed mirrors (or on manual dispatch); the mirror schedule requests runs every 15 minutes, subject to GitHub Actions scheduling. Canonical runs validate configuration and links.
+- [`inject-canonical.mjs`](scripts/inject-canonical.mjs) writes the canonical HTML link; mirror pages point search engines back to the canonical site.
+- [`check-links.mjs`](scripts/check-links.mjs) checks relative static references and canonical tags; `--live` additionally checks HTTP responses from the configured URLs.
 
-The homepage presents an eight-depth mathematical iceberg with the universal growth comparison theorem as its research frontier. The versioned JSON registry (`src/data/equationAnatomy.json`) contains ordered nested LaTeX fragments, component anchors, explanations and cross-record references. Live KaTeX HTML/MathML renders the math; SVG draws measured connectors only. The featured theorem offers intuition, mathematics and a pinned Lean reference (not browser verification). The registry covers all twelve homepage ticker equations, the featured growth theorem and four linked definitions (17 total). Each ticker links directly to an expanded specimen. All use the same HTML/MathML renderer, interactive zoom, focus tracing, connector toggle and available Lean references; starter Lean code is explicitly distinguished from proof references.
+To add a mirror, register its repository and URL in the canonical configuration, initialize the repository from canonical history, enable Actions and set **Settings → Pages → Source → GitHub Actions** there. Do not make independent content commits on mirrors: synchronization intentionally replaces their branch with canonical history.
 
-## History atlas
+The default Actions token cannot update workflow files in a mirror. If canonical workflow definitions change, advance the mirror ref once with authorized credentials (or an appropriately scoped token) before resuming automated sync.
 
-Visit `#/timeline` for the existing notation history plus the MacTutor archive explorer. The 39 chronology periods link directly to St Andrews. The local snapshot is explicitly labelled starter or archive-index; refresh with `python scripts/import_mactutor.py` (requires network access). The importer fetches only the chronology index, chronological biographies index and chronology period pages, with minimum coverage checks and atomic replacement. It does not copy biography prose or images. The MacTutor data is attributed to DJF/JOC/EFR, University of St Andrews, and licensed separately under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/); see [source rights](https://mathshistory.st-andrews.ac.uk/Miscellaneous/copyright/). The application code remains MIT. Run `python -m unittest discover -s scripts -p 'test_import_mactutor.py'` and `npm test`.
+## Attribution and license
 
-## Research and editorial standards
+Originally developed as [chedawg/greektome](https://github.com/chedawg/greektome), imported from [56d8178](https://github.com/chedawg/greektome/commit/56d8178e23813d9e8bbaeea94fa10c0c911944bb). Preserve original attribution and third-party licenses. Application code is MIT licensed; see [LICENSE](LICENSE).
 
-- Mathematical definitions are contextual. Distinguish a symbol, a typed expression and a theorem.
-- Numerical plots illustrate; finite countermodels can refute universal claims; only a proof establishes the general theorem.
-- Pinned upstream Lean references are not a claim that a local browser ran Lean.
-- Starter code is illustrative and is not a verified formalization.
-- Contributions should include references, explicit assumptions, reproducible experiments and tests.
+The MacTutor chronology index is attributed to DJF/JOC/EFR, University of St Andrews, with separate [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) terms and [source rights](https://mathshistory.st-andrews.ac.uk/Miscellaneous/copyright/). Its importer refreshes the chronology and biography indexes without copying biography prose or photographs:
 
-See [ROADMAP.md](ROADMAP.md) for scoped future work. MIT license in this repository; preserve the original project attribution and third-party dependency licenses. No secret environment files are imported.
+```sh
+python scripts/import_mactutor.py
+python -m unittest discover -s scripts -p 'test_import_mactutor.py'
+```
 
-## Public mathematical data
-
-Every static build publishes versioned JSON at `data/manifest.json`, `data/graph-v3.json`, `data/universe-v1.json`, and `data/library-v1.json`. Start with the [public manifest](https://svyable.github.io/geek-to-me/data/manifest.json). The files are generated from the same validated registries as the UI; no API server or scraping is required. Graph assertions retain their evidence status and provenance; a navigation edge is not a proof. Linked works retain their own reuse conditions.
-
-## Multi-URL Pages (mirrors that stay in sync)
-
-This repo is canonical. Mirrors serve the identical site at other URLs and
-pull-sync themselves: [geek2me](https://github.com/Svyable/geek2me) →
-https://svyable.github.io/geek2me/ (canonical:
-https://svyable.github.io/geek-to-me/).
-
-- Config: `.github/pages-sites.json` — one row per site/URL; add a row,
-  create the mirror with this history, enable Pages (`workflow` build type)
-  there, and it self-syncs. No other wiring.
-- `.github/workflows/pages-sync.yml` — on push/schedule (15 min)/manual:
-  mirrors fetch canonical `main`, force-push themselves to match (replica
-  semantics: never commit to a mirror), build, inject canonical tags,
-  link-check, deploy their own Pages. Pull-based, default token only.
-- `scripts/inject-canonical.mjs` — every mirror's HTML canonicalizes to the
-  canonical URL. `scripts/check-links.mjs [--live]` — local refs exist;
-  `--live` also checks every configured URL answers 200.
-- Caveat: the default Actions token cannot push changes to
-  `.github/workflows/*` in a mirror. Content syncs automatically;
-  a canonical commit that edits workflow files needs the mirror ref
-  advanced once by hand (or a PAT secret with `workflow` scope).
+See [ROADMAP.md](ROADMAP.md) for research architecture and future work. Contributions should include precise mathematical assumptions, references, reproducible tests and honest evidence status.
